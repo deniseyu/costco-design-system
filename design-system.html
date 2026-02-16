@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Costco Design System</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <style>
+    /* ---- Design System Page Layout ---- */
+    .ds-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .ds-sidebar {
+      width: 240px;
+      background: white;
+      border-right: 1px solid var(--gray-200);
+      padding: var(--space-6) var(--space-4);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      overflow-y: auto;
+      z-index: 200;
+    }
+
+    .ds-sidebar h2 {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-extrabold);
+      color: var(--blue);
+      margin-bottom: var(--space-4);
+      letter-spacing: var(--letter-spacing-snug);
+    }
+
+    .ds-sidebar a {
+      display: block;
+      text-decoration: none;
+      color: var(--gray-600);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      padding: 6px var(--space-3);
+      border-radius: var(--radius-sm);
+      margin-bottom: 2px;
+      transition: all 0.15s;
+    }
+
+    .ds-sidebar a:hover {
+      color: var(--blue);
+      background: var(--gray-50);
+    }
+
+    .ds-main {
+      margin-left: 240px;
+      flex: 1;
+      padding: var(--space-10) var(--space-8);
+      max-width: 960px;
+    }
+
+    .ds-section {
+      margin-bottom: var(--space-12);
+    }
+
+    .ds-section > h2 {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-extrabold);
+      letter-spacing: var(--letter-spacing-snug);
+      margin-bottom: var(--space-2);
+      padding-bottom: var(--space-4);
+      border-bottom: 2px solid var(--gray-200);
+    }
+
+    .ds-section > p {
+      color: var(--gray-600);
+      margin-bottom: var(--space-6);
+    }
+
+    .ds-subsection {
+      margin-bottom: var(--space-8);
+    }
+
+    .ds-subsection h3 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-4);
+      letter-spacing: var(--letter-spacing-normal);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--space-3);
+    }
+
+    .swatch {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swatch-color {
+      height: 64px;
+    }
+
+    .swatch-label {
+      padding: var(--space-2) var(--space-3);
+      background: white;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--gray-700);
+    }
+
+    .swatch-label code {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--gray-500);
+      margin-top: 2px;
+    }
+
+    /* Type specimens */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-6);
+      padding: var(--space-3) 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+
+    .type-label {
+      width: 100px;
+      flex-shrink: 0;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-wider);
+    }
+
+    /* Spacing demo */
+    .spacing-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-bottom: var(--space-2);
+    }
+
+    .spacing-label {
+      width: 80px;
+      flex-shrink: 0;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--gray-500);
+      font-family: monospace;
+    }
+
+    .spacing-bar {
+      height: 20px;
+      background: var(--blue);
+      border-radius: var(--radius-sm);
+      opacity: 0.7;
+    }
+
+    /* Component demo boxes */
+    .demo-box {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: var(--space-6);
+      margin-bottom: var(--space-4);
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+    }
+
+    .demo-row:last-child { margin-bottom: 0; }
+
+    .demo-label {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-wider);
+      margin-bottom: var(--space-2);
+    }
+
+    /* Product card demo */
+    .demo-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--space-5);
+    }
+
+    /* Inline nav demo wrapper */
+    .demo-nav-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--space-4);
+    }
+
+    .demo-nav-wrapper nav,
+    .demo-nav-wrapper .nav,
+    .demo-nav-wrapper .cat-nav {
+      position: relative;
+      top: auto;
+    }
+
+    /* Footer demo wrapper */
+    .demo-footer-wrapper {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .demo-footer-wrapper footer {
+      margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+      .ds-sidebar { display: none; }
+      .ds-main { margin-left: 0; padding: var(--space-6) var(--space-4); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ds-layout">
+    <!-- Sidebar TOC -->
+    <aside class="ds-sidebar">
+      <h2>COST<span style="color: var(--red)">CO</span> DS</h2>
+      <a href="#colors">Colors</a>
+      <a href="#typography">Typography</a>
+      <a href="#spacing">Spacing</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#badges">Badges & Tags</a>
+      <a href="#product-card">Product Card</a>
+      <a href="#qty-stepper">Qty Stepper</a>
+      <a href="#hero">Hero Card</a>
+      <a href="#perks">Perk Card</a>
+      <a href="#navigation">Navigation</a>
+      <a href="#footer">Footer</a>
+      <hr style="border: none; border-top: 1px solid var(--gray-200); margin: var(--space-4) 0;">
+      <a href="index.html">Back to Storefront</a>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="ds-main">
+
+      <h1 style="font-size: 2.5rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 4px;">Costco Design System</h1>
+      <p style="color: var(--gray-600); margin-bottom: var(--space-10);">Tokens, components, and patterns for building Costco interfaces.</p>
+
+      <!-- ============ COLORS ============ -->
+      <section class="ds-section" id="colors">
+        <h2>Colors</h2>
+        <p>Brand, gray scale, semantic, and tag palette tokens.</p>
+
+        <div class="ds-subsection">
+          <h3>Brand</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background: var(--red)"></div><div class="swatch-label">Red<code>--red</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--red-hover)"></div><div class="swatch-label">Red Hover<code>--red-hover</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--blue)"></div><div class="swatch-label">Blue<code>--blue</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--blue-dark)"></div><div class="swatch-label">Blue Dark<code>--blue-dark</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--dark)"></div><div class="swatch-label">Dark<code>--dark</code></div></div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Gray Scale</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-50)"></div><div class="swatch-label">Gray 50<code>--gray-50</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-100)"></div><div class="swatch-label">Gray 100<code>--gray-100</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-200)"></div><div class="swatch-label">Gray 200<code>--gray-200</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-300)"></div><div class="swatch-label">Gray 300<code>--gray-300</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-400)"></div><div class="swatch-label">Gray 400<code>--gray-400</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-500)"></div><div class="swatch-label">Gray 500<code>--gray-500</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-600)"></div><div class="swatch-label">Gray 600<code>--gray-600</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-700)"></div><div class="swatch-label">Gray 700<code>--gray-700</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-800)"></div><div class="swatch-label">Gray 800<code>--gray-800</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--gray-900)"></div><div class="swatch-label">Gray 900<code>--gray-900</code></div></div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Semantic</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background: var(--success)"></div><div class="swatch-label">Success<code>--success</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--success-bg)"></div><div class="swatch-label">Success BG<code>--success-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--warning)"></div><div class="swatch-label">Warning<code>--warning</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--warning-bg)"></div><div class="swatch-label">Warning BG<code>--warning-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--error)"></div><div class="swatch-label">Error<code>--error</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--error-bg)"></div><div class="swatch-label">Error BG<code>--error-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--info)"></div><div class="swatch-label">Info<code>--info</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--info-bg)"></div><div class="swatch-label">Info BG<code>--info-bg</code></div></div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Tags</h3>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background: var(--tag-deal-bg)"></div><div class="swatch-label">Deal<code>--tag-deal-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--tag-new-bg)"></div><div class="swatch-label">New<code>--tag-new-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--tag-member-bg)"></div><div class="swatch-label">Member<code>--tag-member-bg</code></div></div>
+            <div class="swatch"><div class="swatch-color" style="background: var(--tag-organic-bg)"></div><div class="swatch-label">Organic<code>--tag-organic-bg</code></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TYPOGRAPHY ============ -->
+      <section class="ds-section" id="typography">
+        <h2>Typography</h2>
+        <p>Inter font family with a modular size and weight scale.</p>
+
+        <div class="ds-subsection">
+          <h3>Size Scale</h3>
+          <div class="type-row"><span class="type-label">5XL</span><span style="font-size: var(--font-size-5xl); font-weight: 800; letter-spacing: var(--letter-spacing-tight);">$4.99</span></div>
+          <div class="type-row"><span class="type-label">4XL</span><span style="font-size: var(--font-size-4xl); font-weight: 800; letter-spacing: var(--letter-spacing-snug);">Kirkland Signature</span></div>
+          <div class="type-row"><span class="type-label">3XL</span><span style="font-size: var(--font-size-3xl); font-weight: 700;">COSTCO</span></div>
+          <div class="type-row"><span class="type-label">2XL</span><span style="font-size: var(--font-size-2xl); font-weight: 700;">Trending Now</span></div>
+          <div class="type-row"><span class="type-label">XL</span><span style="font-size: var(--font-size-xl); font-weight: 700;">$14.99</span></div>
+          <div class="type-row"><span class="type-label">LG</span><span style="font-size: var(--font-size-lg); font-weight: 500;">Members-only pricing through Sunday.</span></div>
+          <div class="type-row"><span class="type-label">MD</span><span style="font-size: var(--font-size-md); font-weight: 600;">Kirkland Signature Extra Virgin Olive Oil</span></div>
+          <div class="type-row"><span class="type-label">BASE</span><span style="font-size: var(--font-size-base); font-weight: 500;">Sign In / Orders / Warehouse</span></div>
+          <div class="type-row"><span class="type-label">SM</span><span style="font-size: var(--font-size-sm); font-weight: 400;">2 x 1L bottles</span></div>
+          <div class="type-row"><span class="type-label">XS</span><span style="font-size: var(--font-size-xs); font-weight: 600; text-transform: uppercase; letter-spacing: var(--letter-spacing-wider);">Hot Deal</span></div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Weight Scale</h3>
+          <div class="type-row"><span class="type-label">400</span><span style="font-weight: 400;">Regular — body copy and descriptions</span></div>
+          <div class="type-row"><span class="type-label">500</span><span style="font-weight: 500;">Medium — nav links and secondary text</span></div>
+          <div class="type-row"><span class="type-label">600</span><span style="font-weight: 600;">Semibold — product names, buttons</span></div>
+          <div class="type-row"><span class="type-label">700</span><span style="font-weight: 700;">Bold — section headers, prices</span></div>
+          <div class="type-row"><span class="type-label">800</span><span style="font-weight: 800;">Extrabold — hero headings, logo</span></div>
+        </div>
+      </section>
+
+      <!-- ============ SPACING ============ -->
+      <section class="ds-section" id="spacing">
+        <h2>Spacing</h2>
+        <p>4px-based spacing scale from --space-1 (4px) to --space-16 (64px).</p>
+
+        <div class="ds-subsection">
+          <div class="spacing-row"><span class="spacing-label">--space-1</span><div class="spacing-bar" style="width: 4px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">4px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-2</span><div class="spacing-bar" style="width: 8px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">8px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-3</span><div class="spacing-bar" style="width: 12px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">12px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-4</span><div class="spacing-bar" style="width: 16px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">16px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-5</span><div class="spacing-bar" style="width: 20px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">20px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-6</span><div class="spacing-bar" style="width: 24px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">24px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-8</span><div class="spacing-bar" style="width: 32px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">32px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-10</span><div class="spacing-bar" style="width: 40px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">40px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-12</span><div class="spacing-bar" style="width: 48px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">48px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-14</span><div class="spacing-bar" style="width: 56px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">56px</span></div>
+          <div class="spacing-row"><span class="spacing-label">--space-16</span><div class="spacing-bar" style="width: 64px;"></div><span style="font-size: var(--font-size-xs); color: var(--gray-500); margin-left: 8px;">64px</span></div>
+        </div>
+      </section>
+
+      <!-- ============ BUTTONS ============ -->
+      <section class="ds-section" id="buttons">
+        <h2>Buttons</h2>
+        <p>Primary, secondary, and outline variants in multiple sizes.</p>
+
+        <div class="ds-subsection">
+          <h3>Variants</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button class="btn btn-primary">Primary</button>
+              <button class="btn btn-secondary">Secondary</button>
+              <button class="btn btn-outline">Outline</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Sizes</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button class="btn btn-primary btn-sm">Small</button>
+              <button class="btn btn-primary">Default</button>
+              <button class="btn btn-primary btn-lg">Large</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Pill Shape</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button class="btn btn-primary btn-pill">Primary Pill</button>
+              <button class="btn btn-secondary btn-pill">Secondary Pill</button>
+              <button class="btn btn-outline btn-pill">Outline Pill</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Cart Button</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button class="cart-btn">Cart <span class="cart-count">3</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BADGES / TAGS ============ -->
+      <section class="ds-section" id="badges">
+        <h2>Badges & Tags</h2>
+        <p>Small labels for categorization and status.</p>
+
+        <div class="ds-subsection">
+          <h3>Product Tags</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <span class="product-tag tag-deal">Hot Deal</span>
+              <span class="product-tag tag-new">New</span>
+              <span class="product-tag tag-member">Members Only</span>
+              <span class="product-tag tag-organic">Organic</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Semantic Badges</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <span class="badge badge-success">Success</span>
+              <span class="badge badge-warning">Warning</span>
+              <span class="badge badge-error">Error</span>
+              <span class="badge badge-info">Info</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Badge Variants</h3>
+          <div class="demo-box">
+            <div class="demo-row">
+              <span class="badge badge-deal">Hot Deal</span>
+              <span class="badge badge-new">New</span>
+              <span class="badge badge-member">Members Only</span>
+              <span class="badge badge-organic">Organic</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRODUCT CARD ============ -->
+      <section class="ds-section" id="product-card">
+        <h2>Product Card</h2>
+        <p>Interactive product card with image, info, price, and quantity stepper.</p>
+
+        <div class="demo-card-grid" id="demo-product-grid"></div>
+      </section>
+
+      <!-- ============ QTY STEPPER ============ -->
+      <section class="ds-section" id="qty-stepper">
+        <h2>Qty Stepper</h2>
+        <p>Click the + button to add an item, then use the stepper to adjust quantity.</p>
+
+        <div class="demo-box">
+          <div class="demo-label">Add Button (initial state)</div>
+          <div class="demo-row">
+            <button class="product-add" onclick="event.stopPropagation(); this.parentElement.innerHTML = document.getElementById('stepper-template').innerHTML;">+</button>
+          </div>
+          <template id="stepper-template">
+            <div class="qty-stepper" style="display: inline-flex;">
+              <button>&minus;</button>
+              <span class="qty-value">1</span>
+              <button>+</button>
+            </div>
+          </template>
+          <div class="demo-label" style="margin-top: var(--space-4);">Stepper (active state)</div>
+          <div class="demo-row">
+            <div class="qty-stepper" style="display: inline-flex;">
+              <button>&minus;</button>
+              <span class="qty-value">2</span>
+              <button>+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HERO CARD ============ -->
+      <section class="ds-section" id="hero">
+        <h2>Hero Card</h2>
+        <p>Full-width promotional banner with gradient background.</p>
+
+        <div class="hero" style="max-width: none; padding: 0; margin: 0;">
+          <div class="hero-card">
+            <div class="hero-text">
+              <h2>Kirkland Signature Week</h2>
+              <p>Our best private-label deals across grocery, home essentials, and more. Members-only pricing through Sunday.</p>
+              <a href="#" class="hero-cta">Shop the Event</a>
+            </div>
+            <div class="hero-price">
+              <span class="from">Starting at</span>
+              $4<span class="cents">.99</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PERK CARD ============ -->
+      <section class="ds-section" id="perks">
+        <h2>Perk Card</h2>
+        <p>Feature highlights for value propositions.</p>
+
+        <div class="perks-grid">
+          <div class="perk">
+            <div class="perk-icon">📦</div>
+            <h4>Bulk Savings</h4>
+            <p>Wholesale prices on everything from snacks to furniture</p>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">🔄</div>
+            <h4>Easy Returns</h4>
+            <p>Satisfaction guaranteed on every purchase</p>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">🚚</div>
+            <h4>2-Day Delivery</h4>
+            <p>Fast shipping on thousands of items</p>
+          </div>
+          <div class="perk">
+            <div class="perk-icon">💎</div>
+            <h4>Executive Rewards</h4>
+            <p>Earn 2% back on qualified purchases</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ NAVIGATION ============ -->
+      <section class="ds-section" id="navigation">
+        <h2>Navigation</h2>
+        <p>Top bar, main nav with search, and category navigation.</p>
+
+        <div class="ds-subsection">
+          <h3>Top Bar</h3>
+          <div class="demo-nav-wrapper">
+            <div class="top-bar">
+              <span>Free shipping on orders over <strong>$75</strong> for Executive Members</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Main Nav</h3>
+          <div class="demo-nav-wrapper">
+            <nav>
+              <div class="nav-inner">
+                <a href="#" class="logo">COST<span>CO</span></a>
+                <div class="search-bar">
+                  <input type="text" placeholder="Search for anything...">
+                </div>
+                <div class="nav-actions">
+                  <a href="#">Sign In</a>
+                  <a href="#">Orders</a>
+                  <a href="#">Warehouse</a>
+                  <button class="cart-btn">Cart <span class="cart-count">0</span></button>
+                </div>
+              </div>
+            </nav>
+          </div>
+        </div>
+
+        <div class="ds-subsection">
+          <h3>Category Nav</h3>
+          <div class="demo-nav-wrapper">
+            <div class="cat-nav">
+              <div class="cat-nav-inner">
+                <a href="#" class="active">Shop All</a>
+                <a href="#">Grocery</a>
+                <a href="#">Electronics</a>
+                <a href="#">Home</a>
+                <a href="#">Clothing</a>
+                <a href="#">Health</a>
+                <a href="#">Office</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ FOOTER ============ -->
+      <section class="ds-section" id="footer">
+        <h2>Footer</h2>
+        <p>Multi-column footer with links and copyright.</p>
+
+        <div class="demo-footer-wrapper">
+          <footer>
+            <div class="footer-inner">
+              <div class="footer-col">
+                <h5>Customer Service</h5>
+                <a href="#">Help Center</a>
+                <a href="#">Returns</a>
+                <a href="#">Track Order</a>
+                <a href="#">Contact Us</a>
+              </div>
+              <div class="footer-col">
+                <h5>Membership</h5>
+                <a href="#">Join Now</a>
+                <a href="#">Renew</a>
+                <a href="#">Executive Benefits</a>
+                <a href="#">Business Members</a>
+              </div>
+              <div class="footer-col">
+                <h5>Company</h5>
+                <a href="#">About</a>
+                <a href="#">Careers</a>
+                <a href="#">Sustainability</a>
+                <a href="#">Press Room</a>
+              </div>
+              <div class="footer-col">
+                <h5>More</h5>
+                <a href="#">Costco Travel</a>
+                <a href="#">Pharmacy</a>
+                <a href="#">Optical</a>
+                <a href="#">Photo Center</a>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              &copy; 2026 Costco Wholesale Corporation. All rights reserved. &mdash; Prototype only.
+            </div>
+          </footer>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/components.js"></script>
+  <script>
+    // Render demo product cards
+    const demoProducts = [
+      { name: "Kirkland Signature Extra Virgin Olive Oil, 2L", unit: "2 x 1L bottles", price: 14.99, tag: "new", emoji: "🫒" },
+      { name: 'Samsung 65" QLED 4K Smart TV', unit: "Model QN65Q80D", price: 899.99, old: 1099.99, tag: "deal", emoji: "📺" },
+      { name: "Organic Spring Mix Salad, 1lb", unit: "Clamshell pack", price: 4.99, tag: "organic", emoji: "🥗" },
+      { name: "Kirkland Signature Cold Brew Coffee, 12-Pack", unit: "12 x 325mL", price: 18.99, tag: "member", emoji: "☕" },
+    ];
+
+    document.getElementById("demo-product-grid").innerHTML = demoProducts.map(renderCard).join("");
+  </script>
+</body>
+</html>

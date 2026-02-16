@@ -1,0 +1,44 @@
+/* ============================================
+   LAYOUT
+   ============================================ */
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+/* ---- PRODUCT GRID ---- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+/* ---- GRID UTILITY ---- */
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 768px) {
+  .nav-inner { gap: var(--space-4); }
+  .nav-actions a:not(.cart-btn) { display: none; }
+  .hero-card { flex-direction: column; padding: var(--space-8) var(--space-7); text-align: center; }
+  .hero-text p { margin-left: auto; margin-right: auto; }
+  .hero-price { font-size: 2.5rem; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+  .product-img { height: 140px; font-size: 2.5rem; }
+  .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .search-bar { display: none; }
+  .product-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+}

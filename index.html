@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Costco — Modern Storefront Prototype</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+
+  <div class="top-bar">
+    <span>Free shipping on orders over <strong>$75</strong> for Executive Members</span>
+  </div>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="logo">COST<span>CO</span></a>
+      <div class="search-bar">
+        <input type="text" placeholder="Search for anything...">
+      </div>
+      <div class="nav-actions">
+        <a href="#">Sign In</a>
+        <a href="#">Orders</a>
+        <a href="#">Warehouse</a>
+        <button class="cart-btn">Cart <span class="cart-count" id="cart-count">0</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="cat-nav">
+    <div class="cat-nav-inner">
+      <a href="#" class="active">Shop All</a>
+      <a href="#">Grocery</a>
+      <a href="#">Electronics</a>
+      <a href="#">Home</a>
+      <a href="#">Clothing</a>
+      <a href="#">Health</a>
+      <a href="#">Office</a>
+      <a href="#">Outdoor</a>
+      <a href="#">Pets</a>
+      <a href="#">Kirkland Signature</a>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-text">
+        <h2>Kirkland Signature Week</h2>
+        <p>Our best private-label deals across grocery, home essentials, and more. Members-only pricing through Sunday.</p>
+        <a href="#" class="hero-cta">Shop the Event</a>
+      </div>
+      <div class="hero-price">
+        <span class="from">Starting at</span>
+        $4<span class="cents">.99</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Trending Now</h3>
+      <a href="#">View all</a>
+    </div>
+    <div class="product-grid" id="trending-grid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <h3>Member Deals</h3>
+      <a href="#">View all</a>
+    </div>
+    <div class="product-grid" id="deals-grid"></div>
+  </div>
+
+  <div class="perks">
+    <div class="perks-grid">
+      <div class="perk">
+        <div class="perk-icon">📦</div>
+        <h4>Bulk Savings</h4>
+        <p>Wholesale prices on everything from snacks to furniture</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🔄</div>
+        <h4>Easy Returns</h4>
+        <p>Satisfaction guaranteed on every purchase</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">🚚</div>
+        <h4>2-Day Delivery</h4>
+        <p>Fast shipping on thousands of items</p>
+      </div>
+      <div class="perk">
+        <div class="perk-icon">💎</div>
+        <h4>Executive Rewards</h4>
+        <p>Earn 2% back on qualified purchases</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h5>Customer Service</h5>
+        <a href="#">Help Center</a>
+        <a href="#">Returns</a>
+        <a href="#">Track Order</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Membership</h5>
+        <a href="#">Join Now</a>
+        <a href="#">Renew</a>
+        <a href="#">Executive Benefits</a>
+        <a href="#">Business Members</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Press Room</a>
+      </div>
+      <div class="footer-col">
+        <h5>More</h5>
+        <a href="#">Costco Travel</a>
+        <a href="#">Pharmacy</a>
+        <a href="#">Optical</a>
+        <a href="#">Photo Center</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 Costco Wholesale Corporation. All rights reserved. &mdash; Prototype only.
+    </div>
+  </footer>
+
+  <script src="js/components.js"></script>
+  <script>
+    const products = {
+      trending: [
+        { name: "Kirkland Signature Extra Virgin Olive Oil, 2L", unit: "2 × 1L bottles", price: 14.99, tag: "new", emoji: "🫒" },
+        { name: 'Samsung 65" QLED 4K Smart TV', unit: "Model QN65Q80D", price: 899.99, old: 1099.99, tag: "deal", emoji: "📺" },
+        { name: "Dyson V15 Detect Cordless Vacuum", unit: "Complete kit", price: 549.99, old: 649.99, tag: "deal", emoji: "🧹" },
+        { name: "Kirkland Signature Cold Brew Coffee, 12-Pack", unit: "12 × 325mL", price: 18.99, tag: "member", emoji: "☕" },
+        { name: "Apple AirPods Pro (2nd Gen)", unit: "USB-C charging case", price: 189.99, tag: "deal", emoji: "🎧" },
+        { name: "Organic Spring Mix Salad, 1lb", unit: "Clamshell pack", price: 4.99, tag: "organic", emoji: "🥗" },
+        { name: "KitchenAid Stand Mixer, 5.5 Qt", unit: "Empire Red", price: 329.99, old: 399.99, tag: "deal", emoji: "🍰" },
+        { name: "Kirkland Signature Laundry Pods, 152ct", unit: "HE Compatible", price: 21.49, tag: "member", emoji: "🧺" },
+      ],
+      deals: [
+        { name: "Vitamix Explorian Blender E310", unit: "48 oz container", price: 249.99, old: 349.99, tag: "deal", emoji: "🥤" },
+        { name: "Kirkland Signature Almond Butter, 27oz", unit: "Creamy, no stir", price: 7.49, tag: "organic", emoji: "🥜" },
+        { name: "LG 27\" 4K USB-C Monitor", unit: "27UP850-W", price: 279.99, old: 349.99, tag: "deal", emoji: "🖥️" },
+        { name: "Kirkland Signature Toilet Paper, 30-Pack", unit: "Bath tissue rolls", price: 22.99, tag: "member", emoji: "🧻" },
+        { name: "Sony WH-1000XM5 Headphones", unit: "Noise cancelling, black", price: 279.99, old: 329.99, tag: "deal", emoji: "🎵" },
+        { name: "Organic Blueberries, 3 lb", unit: "Fresh, family size", price: 9.99, tag: "organic", emoji: "🫐" },
+        { name: "Weber Genesis Gas Grill", unit: "3-burner, black", price: 699.99, old: 849.99, tag: "deal", emoji: "🔥" },
+        { name: "Kirkland Signature Dog Food, 40lb", unit: "Chicken & rice formula", price: 34.99, tag: "member", emoji: "🐕" },
+      ]
+    };
+
+    document.getElementById("trending-grid").innerHTML = products.trending.map(renderCard).join("");
+    document.getElementById("deals-grid").innerHTML = products.deals.map(renderCard).join("");
+  </script>
+</body>
+</html>
